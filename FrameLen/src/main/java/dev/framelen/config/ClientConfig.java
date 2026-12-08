@@ -1,6 +1,7 @@
 
 package dev.framelen.config;
 
+import dev.framelen.theme.ThemeManager;
 import net.fabricmc.loader.api.FabricLoader;
 
 import java.io.IOException;
@@ -10,9 +11,9 @@ import java.util.Properties;
 
 public final class ClientConfig {
 
-    private static final Path FILE =
-            FabricLoader.getInstance().getConfigDir()
-                    .resolve("framelen.properties");
+    private static final Path FILE = FabricLoader.getInstance()
+            .getConfigDir()
+            .resolve("framelen.properties");
 
     public static boolean blurEnabled = true;
     public static int blurStrength = 10;
@@ -23,27 +24,36 @@ public final class ClientConfig {
     public static void load() {
         Properties properties = new Properties();
 
-        if (!Files.exists(FILE)) {
+        if (Files.exists(FILE)) {
+            try (var input = Files.newInputStream(FILE)) {
+                properties.load(input);
+
+                blurEnabled = Boolean.parseBoolean(
+                        properties.getProperty("blur.enabled", "true"));
+
+                blurStrength = clamp(
+                        Integer.parseInt(properties.getProperty("blur.strength", "10")),
+                        0, 20);
+
+                backgroundOpacity = clamp(
+                        Integer.parseInt(properties.getProperty("background.opacity", "75")),
+                        0, 100);
+
+                String themeName = properties.getProperty(
+                        "theme.selected", "ORANGE_RASPBERRY");
+
+                try {
+                    ThemeManager.setTheme(
+                            ThemeManager.Theme.valueOf(themeName));
+                } catch (IllegalArgumentException ignored) {
+                    ThemeManager.setTheme(ThemeManager.Theme.ORANGE_RASPBERRY);
+                }
+
+            } catch (Exception e) {
+                System.err.println("[FrameLen] Config load error: " + e.getMessage());
+            }
+        } else {
             save();
-            return;
-        }
-
-        try (var input = Files.newInputStream(FILE)) {
-            properties.load(input);
-
-            blurEnabled = Boolean.parseBoolean(
-                    properties.getProperty("blur.enabled", "true"));
-
-            blurStrength = clamp(
-                    Integer.parseInt(properties.getProperty("blur.strength", "10")),
-                    0, 20);
-
-            backgroundOpacity = clamp(
-                    Integer.parseInt(properties.getProperty("background.opacity", "75")),
-                    0, 100);
-
-        } catch (Exception e) {
-            System.err.println("[FrameLen] Config load error: " + e.getMessage());
         }
     }
 
@@ -53,6 +63,7 @@ public final class ClientConfig {
         properties.setProperty("blur.enabled", String.valueOf(blurEnabled));
         properties.setProperty("blur.strength", String.valueOf(blurStrength));
         properties.setProperty("background.opacity", String.valueOf(backgroundOpacity));
+        properties.setProperty("theme.selected", ThemeManager.getTheme().name());
 
         try {
             Files.createDirectories(FILE.getParent());
