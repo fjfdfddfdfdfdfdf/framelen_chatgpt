@@ -1,4 +1,3 @@
-
 package dev.framelen;
 
 import dev.framelen.config.ClientConfig;
@@ -18,7 +17,6 @@ import net.minecraft.client.util.InputUtil;
 import org.lwjgl.glfw.GLFW;
 
 public final class FrameLenClient implements ClientModInitializer {
-
     public static final String MOD_ID = "framelen";
     public static final String CLIENT_NAME = "FrameLen Lite";
     public static final String VERSION = "0.1.0";
@@ -26,44 +24,28 @@ public final class FrameLenClient implements ClientModInitializer {
     public static final ModuleManager MODULES = new ModuleManager();
 
     private static KeyBinding clickGuiKey;
-
     private static boolean initialized = false;
 
     @Override
     public void onInitializeClient() {
-
-        // Защита от повторной инициализации
-        if (initialized) {
-            return;
-        }
-
+        if (initialized) return;
         initialized = true;
 
-        // Загружаем настройки клиента
         ClientConfig.load();
-
-        // Регистрируем стандартные модули
         MODULES.registerDefaults();
-
-        // Регистрируем Watermark
         Watermark.register();
 
-        // Клавиша открытия ClickGUI
         clickGuiKey = KeyBindingHelper.registerKeyBinding(
-                new KeyBinding(
-                        "key.framelen.clickgui",
-                        InputUtil.Type.KEYSYM,
-                        GLFW.GLFW_KEY_RIGHT_SHIFT,
-                        KeyBinding.Category.MISC
-                )
+            new KeyBinding(
+                "key.framelen.clickgui",
+                InputUtil.Type.KEYSYM,
+                GLFW.GLFW_KEY_RIGHT_SHIFT,
+                KeyBinding.Category.MISC
+            )
         );
 
-        // Обработка игровых тиков
         ClientTickEvents.END_CLIENT_TICK.register(client -> {
-
-            // Открытие ClickGUI
             while (clickGuiKey.wasPressed()) {
-
                 if (client.currentScreen instanceof ClickGuiScreen) {
                     client.setScreen(null);
                 } else {
@@ -71,7 +53,6 @@ public final class FrameLenClient implements ClientModInitializer {
                 }
             }
 
-            // Обновление модулей
             MODULES.tick(client);
         });
 
