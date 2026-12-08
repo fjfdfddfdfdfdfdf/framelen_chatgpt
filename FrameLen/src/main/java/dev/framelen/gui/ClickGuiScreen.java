@@ -4,6 +4,7 @@ package dev.framelen.gui;
 import dev.framelen.config.ClientConfig;
 import dev.framelen.theme.ThemeManager;
 
+import net.minecraft.client.gui.Click;
 import net.minecraft.client.gui.DrawContext;
 import net.minecraft.client.gui.screen.Screen;
 import net.minecraft.text.Text;
@@ -12,7 +13,6 @@ public final class ClickGuiScreen extends Screen {
 
     private static final int WHITE = 0xFFF4F1F7;
     private static final int MUTED = 0xFF96919F;
-
     private static final int PANEL = 0xF0121119;
     private static final int CARD = 0xCC201D28;
     private static final int CARD_HOVER = 0xDD292532;
@@ -22,10 +22,8 @@ public final class ClickGuiScreen extends Screen {
 
     private int panelX;
     private int panelY;
-
     private int selectedPage = 0;
     private int activeSlider = -1;
-
     private int primary;
     private int secondary;
 
@@ -76,51 +74,29 @@ public final class ClickGuiScreen extends Screen {
                 0x33FFFFFF
         );
 
-        context.drawText(
-                textRenderer,
-                "FrameLen Lite",
-                panelX + 16,
-                panelY + PANEL_HEIGHT - 17,
-                MUTED,
-                false
-        );
+        context.drawText(textRenderer, "FrameLen Lite",
+                panelX + 16, panelY + PANEL_HEIGHT - 17, MUTED, false);
 
-        context.drawText(
-                textRenderer,
-                "0.1.0",
-                panelX + PANEL_WIDTH - 45,
-                panelY + PANEL_HEIGHT - 17,
-                MUTED,
-                false
-        );
+        context.drawText(textRenderer, "0.1.0",
+                panelX + PANEL_WIDTH - 45, panelY + PANEL_HEIGHT - 17,
+                MUTED, false);
 
         super.render(context, mouseX, mouseY, delta);
     }
 
     private void drawHeader(DrawContext context) {
-        context.drawText(
-                textRenderer, "FL",
-                panelX + 17, panelY + 16,
-                primary, true
-        );
+        context.drawText(textRenderer, "FL",
+                panelX + 17, panelY + 16, primary, true);
 
-        context.drawText(
-                textRenderer, "FrameLen",
-                panelX + 43, panelY + 13,
-                WHITE, true
-        );
+        context.drawText(textRenderer, "FrameLen",
+                panelX + 43, panelY + 13, WHITE, true);
 
-        context.drawText(
-                textRenderer, "L I T E",
-                panelX + 43, panelY + 25,
-                MUTED, false
-        );
+        context.drawText(textRenderer, "L I T E",
+                panelX + 43, panelY + 25, MUTED, false);
 
         context.fill(
-                panelX + 15,
-                panelY + 48,
-                panelX + PANEL_WIDTH - 15,
-                panelY + 49,
+                panelX + 15, panelY + 48,
+                panelX + PANEL_WIDTH - 15, panelY + 49,
                 0x33FFFFFF
         );
     }
@@ -135,22 +111,15 @@ public final class ClickGuiScreen extends Screen {
         drawNavItem(context, mouseX, mouseY, navX, navY + 129, "ABOUT", 3);
 
         context.fill(
-                panelX + 126,
-                panelY + 58,
-                panelX + 127,
-                panelY + PANEL_HEIGHT - 25,
+                panelX + 126, panelY + 58,
+                panelX + 127, panelY + PANEL_HEIGHT - 25,
                 0x33FFFFFF
         );
     }
 
     private void drawNavItem(
-            DrawContext context,
-            int mouseX,
-            int mouseY,
-            int x,
-            int y,
-            String name,
-            int page
+            DrawContext context, int mouseX, int mouseY,
+            int x, int y, String name, int page
     ) {
         boolean selected = selectedPage == page;
         boolean hovered = isInside(mouseX, mouseY, x, y, 100, 34);
@@ -163,12 +132,9 @@ public final class ClickGuiScreen extends Screen {
         }
 
         context.drawText(
-                textRenderer,
-                name,
-                x + 12,
-                y + 12,
-                selected ? primary : WHITE,
-                selected
+                textRenderer, name,
+                x + 12, y + 12,
+                selected ? primary : WHITE, selected
         );
     }
 
@@ -185,23 +151,15 @@ public final class ClickGuiScreen extends Screen {
     }
 
     private void drawPageTitle(
-            DrawContext context,
-            String title,
-            String subtitle,
-            int x,
-            int y
+            DrawContext context, String title, String subtitle, int x, int y
     ) {
         context.drawText(textRenderer, title, x, y, WHITE, true);
         context.drawText(textRenderer, subtitle, x, y + 16, MUTED, false);
     }
 
     private void drawVisualsPage(DrawContext context, int x, int y) {
-        drawPageTitle(
-                context,
-                "Visuals",
-                "Customize your visual experience.",
-                x, y
-        );
+        drawPageTitle(context, "Visuals",
+                "Customize your visual experience.", x, y);
 
         drawInfoCard(context, x, y + 48,
                 "WATERMARK", "FrameLen client branding");
@@ -214,73 +172,50 @@ public final class ClickGuiScreen extends Screen {
     }
 
     private void drawInfoCard(
-            DrawContext context,
-            int x,
-            int y,
-            String title,
-            String description
+            DrawContext context, int x, int y,
+            String title, String description
     ) {
         context.fill(x, y, x + 355, y + 43, CARD);
         context.fill(x, y + 8, x + 3, y + 35, primary);
 
-        context.drawText(
-                textRenderer, title,
-                x + 13, y + 9,
-                WHITE, true
-        );
+        context.drawText(textRenderer, title,
+                x + 13, y + 9, WHITE, true);
 
-        context.drawText(
-                textRenderer, description,
-                x + 13, y + 24,
-                MUTED, false
-        );
+        context.drawText(textRenderer, description,
+                x + 13, y + 24, MUTED, false);
     }
 
     private void drawThemesPage(
-            DrawContext context,
-            int mouseX,
-            int mouseY,
-            int x,
-            int y
+            DrawContext context, int mouseX, int mouseY, int x, int y
     ) {
-        drawPageTitle(
-                context,
-                "Themes",
-                "Choose your favorite color combination.",
-                x, y
-        );
+        drawPageTitle(context, "Themes",
+                "Choose your favorite color combination.", x, y);
 
-        drawThemeCard(context, mouseX, mouseY,
-                x, y + 48, "ORANGE / RASPBERRY",
+        drawThemeCard(context, mouseX, mouseY, x, y + 48,
+                "ORANGE / RASPBERRY",
                 ThemeManager.Theme.ORANGE_RASPBERRY,
                 0xFFFF963D, 0xFFE74478);
 
-        drawThemeCard(context, mouseX, mouseY,
-                x, y + 99, "PURPLE / BLUE",
+        drawThemeCard(context, mouseX, mouseY, x, y + 99,
+                "PURPLE / BLUE",
                 ThemeManager.Theme.PURPLE_BLUE,
                 0xFF9D4EDD, 0xFF4361EE);
 
-        drawThemeCard(context, mouseX, mouseY,
-                x, y + 150, "RED / BLACK",
+        drawThemeCard(context, mouseX, mouseY, x, y + 150,
+                "RED / BLACK",
                 ThemeManager.Theme.RED_BLACK,
                 0xFFFF3030, 0xFF750000);
 
-        drawThemeCard(context, mouseX, mouseY,
-                x, y + 201, "CYAN / BLUE",
+        drawThemeCard(context, mouseX, mouseY, x, y + 201,
+                "CYAN / BLUE",
                 ThemeManager.Theme.CYAN_BLUE,
                 0xFF00D9FF, 0xFF2878FF);
     }
 
     private void drawThemeCard(
-            DrawContext context,
-            int mouseX,
-            int mouseY,
-            int x,
-            int y,
-            String name,
-            ThemeManager.Theme theme,
-            int color1,
-            int color2
+            DrawContext context, int mouseX, int mouseY,
+            int x, int y, String name,
+            ThemeManager.Theme theme, int color1, int color2
     ) {
         boolean selected = ThemeManager.getTheme() == theme;
         boolean hovered = isInside(mouseX, mouseY, x, y, 355, 42);
@@ -291,191 +226,119 @@ public final class ClickGuiScreen extends Screen {
         );
 
         context.fillGradient(
-                x + 10, y + 10,
-                x + 45, y + 32,
+                x + 10, y + 10, x + 45, y + 32,
                 color1, color2
         );
 
         context.drawText(
-                textRenderer,
-                name,
-                x + 56,
-                y + 16,
-                selected ? WHITE : MUTED,
-                selected
+                textRenderer, name,
+                x + 56, y + 16,
+                selected ? WHITE : MUTED, selected
         );
 
         if (selected) {
-            context.drawText(
-                    textRenderer,
-                    "SELECTED",
-                    x + 280,
-                    y + 16,
-                    color1,
-                    true
-            );
+            context.drawText(textRenderer, "SELECTED",
+                    x + 280, y + 16, color1, true);
         }
     }
 
     private void drawSettingsPage(DrawContext context, int x, int y) {
-        drawPageTitle(
-                context,
-                "Settings",
-                "Customize the interface appearance.",
-                x, y
-        );
+        drawPageTitle(context, "Settings",
+                "Customize the interface appearance.", x, y);
 
         context.fill(x, y + 43, x + 355, y + 88, CARD);
 
-        context.drawText(
-                textRenderer,
-                "BACKGROUND BLUR",
-                x + 12, y + 51,
-                WHITE, true
-        );
+        context.drawText(textRenderer, "BACKGROUND BLUR",
+                x + 12, y + 51, WHITE, true);
 
         context.drawText(
                 textRenderer,
                 ClientConfig.blurEnabled ? "ON" : "OFF",
                 x + 300, y + 51,
-                ClientConfig.blurEnabled ? primary : MUTED,
-                true
+                ClientConfig.blurEnabled ? primary : MUTED, true
         );
 
-        drawToggle(
-                context,
-                x + 310,
-                y + 65,
-                ClientConfig.blurEnabled
-        );
+        drawToggle(context, x + 310, y + 65, ClientConfig.blurEnabled);
 
-        drawSlider(
-                context, x, y + 99,
+        drawSlider(context, x, y + 99,
                 "BLUR STRENGTH",
-                ClientConfig.blurStrength,
-                20,
-                String.valueOf(ClientConfig.blurStrength)
-        );
+                ClientConfig.blurStrength, 20,
+                String.valueOf(ClientConfig.blurStrength));
 
-        drawSlider(
-                context, x, y + 161,
+        drawSlider(context, x, y + 161,
                 "BACKGROUND OPACITY",
-                ClientConfig.backgroundOpacity,
-                100,
-                ClientConfig.backgroundOpacity + "%"
-        );
+                ClientConfig.backgroundOpacity, 100,
+                ClientConfig.backgroundOpacity + "%");
     }
 
     private void drawToggle(
-            DrawContext context,
-            int x,
-            int y,
-            boolean enabled
+            DrawContext context, int x, int y, boolean enabled
     ) {
-        context.fill(
-                x, y, x + 30, y + 14,
-                enabled ? primary : 0xFF514D59
-        );
+        context.fill(x, y, x + 30, y + 14,
+                enabled ? primary : 0xFF514D59);
 
         int knobX = enabled ? x + 18 : x + 2;
 
-        context.fill(
-                knobX, y + 2,
-                knobX + 10, y + 12,
-                WHITE
-        );
+        context.fill(knobX, y + 2, knobX + 10, y + 12, WHITE);
     }
 
     private void drawSlider(
-            DrawContext context,
-            int x,
-            int y,
-            String title,
-            int value,
-            int max,
-            String display
+            DrawContext context, int x, int y,
+            String title, int value, int max, String display
     ) {
         context.fill(x, y, x + 355, y + 53, CARD);
 
-        context.drawText(
-                textRenderer, title,
-                x + 12, y + 8,
-                WHITE, true
-        );
+        context.drawText(textRenderer, title,
+                x + 12, y + 8, WHITE, true);
 
-        context.drawText(
-                textRenderer, display,
-                x + 300, y + 8,
-                primary, true
-        );
+        context.drawText(textRenderer, display,
+                x + 300, y + 8, primary, true);
 
         int barX = x + 13;
         int barY = y + 34;
         int barWidth = 326;
 
-        context.fill(
-                barX, barY,
-                barX + barWidth, barY + 5,
-                0xFF494450
-        );
+        context.fill(barX, barY,
+                barX + barWidth, barY + 5, 0xFF494450);
 
         int filled = max <= 0 ? 0 : barWidth * value / max;
 
-        context.fill(
-                barX, barY,
-                barX + filled, barY + 5,
-                primary
-        );
+        context.fill(barX, barY,
+                barX + filled, barY + 5, primary);
 
         int knobX = barX + filled - 3;
 
-        context.fill(
-                knobX, barY - 3,
-                knobX + 7, barY + 8,
-                WHITE
-        );
+        context.fill(knobX, barY - 3,
+                knobX + 7, barY + 8, WHITE);
     }
 
     private void drawAboutPage(DrawContext context, int x, int y) {
-        drawPageTitle(
-                context,
-                "About",
-                "A lightweight Minecraft client.",
-                x, y
-        );
+        drawPageTitle(context, "About",
+                "A lightweight Minecraft client.", x, y);
 
         context.fill(x, y + 48, x + 355, y + 105, CARD);
 
-        context.drawText(
-                textRenderer, "FrameLen Lite",
-                x + 14, y + 61,
-                primary, true
-        );
+        context.drawText(textRenderer, "FrameLen Lite",
+                x + 14, y + 61, primary, true);
 
-        context.drawText(
-                textRenderer, "Version 0.1.0",
-                x + 14, y + 78,
-                WHITE, false
-        );
+        context.drawText(textRenderer, "Version 0.1.0",
+                x + 14, y + 78, WHITE, false);
 
-        context.drawText(
-                textRenderer, "Fabric 1.21.11",
-                x + 14, y + 91,
-                MUTED, false
-        );
+        context.drawText(textRenderer, "Fabric 1.21.11",
+                x + 14, y + 91, MUTED, false);
 
-        context.drawText(
-                textRenderer,
+        context.drawText(textRenderer,
                 "Made for a clean and simple experience.",
-                x, y + 125,
-                MUTED, false
-        );
+                x, y + 125, MUTED, false);
     }
 
     @Override
-    public boolean mouseClicked(double mouseX, double mouseY, int button) {
-        if (button != 0) {
-            return super.mouseClicked(mouseX, mouseY, button);
+    public boolean mouseClicked(Click click, boolean doubled) {
+        double mouseX = click.x();
+        double mouseY = click.y();
+
+        if (click.button() != 0) {
+            return super.mouseClicked(click, doubled);
         }
 
         int navX = panelX + 14;
@@ -554,36 +417,30 @@ public final class ClickGuiScreen extends Screen {
             }
         }
 
-        return super.mouseClicked(mouseX, mouseY, button);
+        return super.mouseClicked(click, doubled);
     }
 
     @Override
     public boolean mouseDragged(
-            double mouseX,
-            double mouseY,
-            int button,
-            double deltaX,
-            double deltaY
+            Click click, double offsetX, double offsetY
     ) {
-        if (button == 0 && activeSlider != -1) {
-            updateSlider(mouseX, activeSlider);
+        if (click.button() == 0 && activeSlider != -1) {
+            updateSlider(click.x(), activeSlider);
             return true;
         }
 
-        return super.mouseDragged(
-                mouseX, mouseY, button, deltaX, deltaY
-        );
+        return super.mouseDragged(click, offsetX, offsetY);
     }
 
     @Override
-    public boolean mouseReleased(double mouseX, double mouseY, int button) {
+    public boolean mouseReleased(Click click) {
         if (activeSlider != -1) {
             activeSlider = -1;
             ClientConfig.save();
             return true;
         }
 
-        return super.mouseReleased(mouseX, mouseY, button);
+        return super.mouseReleased(click);
     }
 
     private void updateSlider(double mouseX, int slider) {
@@ -601,17 +458,11 @@ public final class ClickGuiScreen extends Screen {
     }
 
     private boolean isInside(
-            double mouseX,
-            double mouseY,
-            int x,
-            int y,
-            int width,
-            int height
+            double mouseX, double mouseY,
+            int x, int y, int width, int height
     ) {
-        return mouseX >= x
-                && mouseX <= x + width
-                && mouseY >= y
-                && mouseY <= y + height;
+        return mouseX >= x && mouseX <= x + width
+                && mouseY >= y && mouseY <= y + height;
     }
 
     @Override
