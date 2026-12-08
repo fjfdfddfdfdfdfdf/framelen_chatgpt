@@ -37,7 +37,6 @@ public final class ClickGuiScreen extends Screen {
     protected void init() {
         panelX = (width - PANEL_WIDTH) / 2;
         panelY = (height - PANEL_HEIGHT) / 2;
-
         updateColors();
     }
 
@@ -49,24 +48,18 @@ public final class ClickGuiScreen extends Screen {
     @Override
     public void render(DrawContext context, int mouseX, int mouseY, float delta) {
 
-        // Blur is applied only once per frame.
         if (ClientConfig.blurEnabled && client != null && client.world != null) {
             applyBlur(context);
         }
 
-        int alpha = ClientConfig.backgroundOpacity * 255 / 100;
-        int background = (alpha << 24) | 0x06090F;
-
         context.fill(0, 0, width, height, 0x9906090F);
 
-        // Main window
         context.fill(
                 panelX, panelY,
                 panelX + PANEL_WIDTH, panelY + PANEL_HEIGHT,
                 PANEL
         );
 
-        // Top gradient accent
         context.fillGradient(
                 panelX, panelY,
                 panelX + PANEL_WIDTH, panelY + 3,
@@ -77,11 +70,10 @@ public final class ClickGuiScreen extends Screen {
         drawNavigation(context, mouseX, mouseY);
         drawContent(context, mouseX, mouseY);
 
-        // Footer
         context.fill(
                 panelX, panelY + PANEL_HEIGHT - 1,
                 panelX + PANEL_WIDTH, panelY + PANEL_HEIGHT,
-                0x332FFFFFF
+                0x33FFFFFF
         );
 
         context.drawText(
@@ -107,30 +99,21 @@ public final class ClickGuiScreen extends Screen {
 
     private void drawHeader(DrawContext context) {
         context.drawText(
-                textRenderer,
-                "FL",
-                panelX + 17,
-                panelY + 16,
-                primary,
-                true
+                textRenderer, "FL",
+                panelX + 17, panelY + 16,
+                primary, true
         );
 
         context.drawText(
-                textRenderer,
-                "FrameLen",
-                panelX + 43,
-                panelY + 13,
-                WHITE,
-                true
+                textRenderer, "FrameLen",
+                panelX + 43, panelY + 13,
+                WHITE, true
         );
 
         context.drawText(
-                textRenderer,
-                "L I T E",
-                panelX + 43,
-                panelY + 25,
-                MUTED,
-                false
+                textRenderer, "L I T E",
+                panelX + 43, panelY + 25,
+                MUTED, false
         );
 
         context.fill(
@@ -138,7 +121,7 @@ public final class ClickGuiScreen extends Screen {
                 panelY + 48,
                 panelX + PANEL_WIDTH - 15,
                 panelY + 49,
-                0x332FFFFFF
+                0x33FFFFFF
         );
     }
 
@@ -156,7 +139,7 @@ public final class ClickGuiScreen extends Screen {
                 panelY + 58,
                 panelX + 127,
                 panelY + PANEL_HEIGHT - 25,
-                0x332FFFFFF
+                0x33FFFFFF
         );
     }
 
@@ -173,7 +156,7 @@ public final class ClickGuiScreen extends Screen {
         boolean hovered = isInside(mouseX, mouseY, x, y, 100, 34);
 
         if (selected) {
-            context.fill(x, y, x + 100, y + 34, 0x442FFFFFF);
+            context.fill(x, y, x + 100, y + 34, 0x44FFFFFF);
             context.fill(x, y + 5, x + 3, y + 29, primary);
         } else if (hovered) {
             context.fill(x, y, x + 100, y + 34, CARD_HOVER);
@@ -217,33 +200,17 @@ public final class ClickGuiScreen extends Screen {
                 context,
                 "Visuals",
                 "Customize your visual experience.",
-                x,
-                y
+                x, y
         );
 
-        drawInfoCard(
-                context,
-                x,
-                y + 48,
-                "WATERMARK",
-                "FrameLen client branding"
-        );
+        drawInfoCard(context, x, y + 48,
+                "WATERMARK", "FrameLen client branding");
 
-        drawInfoCard(
-                context,
-                x,
-                y + 101,
-                "INTERFACE",
-                "Minimal dark interface"
-        );
+        drawInfoCard(context, x, y + 101,
+                "INTERFACE", "Minimal dark interface");
 
-        drawInfoCard(
-                context,
-                x,
-                y + 154,
-                "ACCENT COLORS",
-                "Dynamic theme colors"
-        );
+        drawInfoCard(context, x, y + 154,
+                "ACCENT COLORS", "Dynamic theme colors");
     }
 
     private void drawInfoCard(
@@ -254,25 +221,18 @@ public final class ClickGuiScreen extends Screen {
             String description
     ) {
         context.fill(x, y, x + 355, y + 43, CARD);
-
         context.fill(x, y + 8, x + 3, y + 35, primary);
 
         context.drawText(
-                textRenderer,
-                title,
-                x + 13,
-                y + 9,
-                WHITE,
-                true
+                textRenderer, title,
+                x + 13, y + 9,
+                WHITE, true
         );
 
         context.drawText(
-                textRenderer,
-                description,
-                x + 13,
-                y + 24,
-                MUTED,
-                false
+                textRenderer, description,
+                x + 13, y + 24,
+                MUTED, false
         );
     }
 
@@ -287,41 +247,28 @@ public final class ClickGuiScreen extends Screen {
                 context,
                 "Themes",
                 "Choose your favorite color combination.",
-                x,
-                y
+                x, y
         );
 
-        drawThemeCard(
-                context, mouseX, mouseY,
-                x, y + 48,
-                "ORANGE / RASPBERRY",
+        drawThemeCard(context, mouseX, mouseY,
+                x, y + 48, "ORANGE / RASPBERRY",
                 ThemeManager.Theme.ORANGE_RASPBERRY,
-                0xFFFF963D, 0xFFE74478
-        );
+                0xFFFF963D, 0xFFE74478);
 
-        drawThemeCard(
-                context, mouseX, mouseY,
-                x, y + 99,
-                "PURPLE / BLUE",
+        drawThemeCard(context, mouseX, mouseY,
+                x, y + 99, "PURPLE / BLUE",
                 ThemeManager.Theme.PURPLE_BLUE,
-                0xFF9D4EDD, 0xFF4361EE
-        );
+                0xFF9D4EDD, 0xFF4361EE);
 
-        drawThemeCard(
-                context, mouseX, mouseY,
-                x, y + 150,
-                "RED / BLACK",
+        drawThemeCard(context, mouseX, mouseY,
+                x, y + 150, "RED / BLACK",
                 ThemeManager.Theme.RED_BLACK,
-                0xFFFF3030, 0xFF750000
-        );
+                0xFFFF3030, 0xFF750000);
 
-        drawThemeCard(
-                context, mouseX, mouseY,
-                x, y + 201,
-                "CYAN / BLUE",
+        drawThemeCard(context, mouseX, mouseY,
+                x, y + 201, "CYAN / BLUE",
                 ThemeManager.Theme.CYAN_BLUE,
-                0xFF00D9FF, 0xFF2878FF
-        );
+                0xFF00D9FF, 0xFF2878FF);
     }
 
     private void drawThemeCard(
@@ -339,8 +286,7 @@ public final class ClickGuiScreen extends Screen {
         boolean hovered = isInside(mouseX, mouseY, x, y, 355, 42);
 
         context.fill(
-                x, y,
-                x + 355, y + 42,
+                x, y, x + 355, y + 42,
                 selected ? 0xDD302B39 : hovered ? CARD_HOVER : CARD
         );
 
@@ -376,27 +322,22 @@ public final class ClickGuiScreen extends Screen {
                 context,
                 "Settings",
                 "Customize the interface appearance.",
-                x,
-                y
+                x, y
         );
 
-        // Blur toggle
         context.fill(x, y + 43, x + 355, y + 88, CARD);
 
         context.drawText(
                 textRenderer,
                 "BACKGROUND BLUR",
-                x + 12,
-                y + 51,
-                WHITE,
-                true
+                x + 12, y + 51,
+                WHITE, true
         );
 
         context.drawText(
                 textRenderer,
                 ClientConfig.blurEnabled ? "ON" : "OFF",
-                x + 300,
-                y + 51,
+                x + 300, y + 51,
                 ClientConfig.blurEnabled ? primary : MUTED,
                 true
         );
@@ -409,9 +350,7 @@ public final class ClickGuiScreen extends Screen {
         );
 
         drawSlider(
-                context,
-                x,
-                y + 99,
+                context, x, y + 99,
                 "BLUR STRENGTH",
                 ClientConfig.blurStrength,
                 20,
@@ -419,9 +358,7 @@ public final class ClickGuiScreen extends Screen {
         );
 
         drawSlider(
-                context,
-                x,
-                y + 161,
+                context, x, y + 161,
                 "BACKGROUND OPACITY",
                 ClientConfig.backgroundOpacity,
                 100,
@@ -435,17 +372,16 @@ public final class ClickGuiScreen extends Screen {
             int y,
             boolean enabled
     ) {
-        int color = enabled ? primary : 0xFF514D59;
-
-        context.fill(x, y, x + 30, y + 14, color);
+        context.fill(
+                x, y, x + 30, y + 14,
+                enabled ? primary : 0xFF514D59
+        );
 
         int knobX = enabled ? x + 18 : x + 2;
 
         context.fill(
-                knobX,
-                y + 2,
-                knobX + 10,
-                y + 12,
+                knobX, y + 2,
+                knobX + 10, y + 12,
                 WHITE
         );
     }
@@ -462,21 +398,15 @@ public final class ClickGuiScreen extends Screen {
         context.fill(x, y, x + 355, y + 53, CARD);
 
         context.drawText(
-                textRenderer,
-                title,
-                x + 12,
-                y + 8,
-                WHITE,
-                true
+                textRenderer, title,
+                x + 12, y + 8,
+                WHITE, true
         );
 
         context.drawText(
-                textRenderer,
-                display,
-                x + 300,
-                y + 8,
-                primary,
-                true
+                textRenderer, display,
+                x + 300, y + 8,
+                primary, true
         );
 
         int barX = x + 13;
@@ -484,30 +414,24 @@ public final class ClickGuiScreen extends Screen {
         int barWidth = 326;
 
         context.fill(
-                barX,
-                barY,
-                barX + barWidth,
-                barY + 5,
+                barX, barY,
+                barX + barWidth, barY + 5,
                 0xFF494450
         );
 
         int filled = max <= 0 ? 0 : barWidth * value / max;
 
         context.fill(
-                barX,
-                barY,
-                barX + filled,
-                barY + 5,
+                barX, barY,
+                barX + filled, barY + 5,
                 primary
         );
 
         int knobX = barX + filled - 3;
 
         context.fill(
-                knobX,
-                barY - 3,
-                knobX + 7,
-                barY + 8,
+                knobX, barY - 3,
+                knobX + 7, barY + 8,
                 WHITE
         );
     }
@@ -517,46 +441,34 @@ public final class ClickGuiScreen extends Screen {
                 context,
                 "About",
                 "A lightweight Minecraft client.",
-                x,
-                y
+                x, y
         );
 
         context.fill(x, y + 48, x + 355, y + 105, CARD);
 
         context.drawText(
-                textRenderer,
-                "FrameLen Lite",
-                x + 14,
-                y + 61,
-                primary,
-                true
+                textRenderer, "FrameLen Lite",
+                x + 14, y + 61,
+                primary, true
         );
 
         context.drawText(
-                textRenderer,
-                "Version 0.1.0",
-                x + 14,
-                y + 78,
-                WHITE,
-                false
+                textRenderer, "Version 0.1.0",
+                x + 14, y + 78,
+                WHITE, false
         );
 
         context.drawText(
-                textRenderer,
-                "Fabric 1.21.11",
-                x + 14,
-                y + 91,
-                MUTED,
-                false
+                textRenderer, "Fabric 1.21.11",
+                x + 14, y + 91,
+                MUTED, false
         );
 
         context.drawText(
                 textRenderer,
                 "Made for a clean and simple experience.",
-                x,
-                y + 125,
-                MUTED,
-                false
+                x, y + 125,
+                MUTED, false
         );
     }
 
@@ -658,7 +570,9 @@ public final class ClickGuiScreen extends Screen {
             return true;
         }
 
-        return super.mouseDragged(mouseX, mouseY, button, deltaX, deltaY);
+        return super.mouseDragged(
+                mouseX, mouseY, button, deltaX, deltaY
+        );
     }
 
     @Override
