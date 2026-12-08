@@ -1,6 +1,7 @@
 
 package dev.framelen.gui;
 
+import dev.framelen.config.ClientConfig;
 import dev.framelen.theme.ThemeManager;
 
 import net.minecraft.client.gui.DrawContext;
@@ -22,6 +23,7 @@ public final class ClickGuiScreen extends Screen {
     private int secondary;
 
     private int selectedPage = 0;
+    private int activeSlider = -1;
 
     public ClickGuiScreen() {
         super(Text.literal("FrameLen Lite"));
@@ -60,7 +62,10 @@ public final class ClickGuiScreen extends Screen {
         int right = panelX + PANEL_WIDTH;
         int bottom = panelY + PANEL_HEIGHT;
 
-        context.fill(panelX, panelY, right, bottom, 0xEE111119);
+        int alpha = ClientConfig.backgroundOpacity * 255 / 100;
+        int background = (alpha << 24) | 0x00111119;
+
+        context.fill(panelX, panelY, right, bottom, background);
 
         // Subtle outer border.
         context.fill(panelX, panelY, right, panelY + 1, 0x44FFFFFF);
@@ -127,15 +132,15 @@ public final class ClickGuiScreen extends Screen {
 
     private void drawContent(DrawContext context) {
 
-        int contentX = panelX + 145;
-        int contentY = panelY + 72;
+        int x = panelX + 145;
+        int y = panelY + 72;
 
         switch (selectedPage) {
-            case 0 -> drawVisualsPage(context, contentX, contentY);
-            case 1 -> drawThemesPage(context, contentX, contentY);
-            case 2 -> drawSettingsPage(context, contentX, contentY);
-            case 3 -> drawAboutPage(context, contentX, contentY);
-            default -> drawVisualsPage(context, contentX, contentY);
+            case 0 -> drawVisualsPage(context, x, y);
+            case 1 -> drawThemesPage(context, x, y);
+            case 2 -> drawSettingsPage(context, x, y);
+            case 3 -> drawAboutPage(context, x, y);
+            default -> drawVisualsPage(context, x, y);
         }
     }
 
@@ -160,26 +165,22 @@ public final class ClickGuiScreen extends Screen {
                 "Click a palette to change the client colors.", x, y);
 
         drawThemeCard(context, x, y + 48,
-                "ORANGE x RASPBERRY",
-                "Default FrameLen theme.",
+                "ORANGE x RASPBERRY", "Default FrameLen theme.",
                 0xFFFF963D, 0xFFE74478,
                 ThemeManager.Theme.ORANGE_RASPBERRY);
 
         drawThemeCard(context, x + 180, y + 48,
-                "PURPLE x BLUE",
-                "Purple and blue.",
+                "PURPLE x BLUE", "Purple and blue.",
                 0xFF9D4EDD, 0xFF4361EE,
                 ThemeManager.Theme.PURPLE_BLUE);
 
         drawThemeCard(context, x, y + 132,
-                "RED x BLACK",
-                "Red and dark.",
+                "RED x BLACK", "Red and dark.",
                 0xFFFF3030, 0xFF750000,
                 ThemeManager.Theme.RED_BLACK);
 
         drawThemeCard(context, x + 180, y + 132,
-                "CYAN x BLUE",
-                "Cold blue palette.",
+                "CYAN x BLUE", "Cold blue palette.",
                 0xFF00D9FF, 0xFF2878FF,
                 ThemeManager.Theme.CYAN_BLUE);
     }
@@ -187,16 +188,105 @@ public final class ClickGuiScreen extends Screen {
     private void drawSettingsPage(DrawContext context, int x, int y) {
 
         drawPageTitle(context, "Settings",
-                "Configure your client experience.", x, y);
+                "Customize the interface appearance.", x, y);
 
-        drawInfoCard(context, x, y + 48,
-                "BLUR", "Background blur settings.");
+        // Blur toggle.
+        context.fill(x, y + 43, x + 355, y + 88, 0xCC201D28);
 
-        drawInfoCard(context, x, y + 108,
-                "OPACITY", "Interface background transparency.");
+        context.drawText(textRenderer, "BACKGROUND BLUR",
+                x + 12, y + 51, WHITE, false);
 
-        drawInfoCard(context, x, y + 168,
-                "ANIMATIONS", "Smooth interface transitions.");
+        context.drawText(textRenderer,
+                ClientConfig.blurEnabled ? "ON" : "OFF",
+                x + 300, y + 51,
+                ClientConfig.blurEnabled ? primary : MUTED, false);
+
+        drawToggle(context, x + 310, y + 65, ClientConfig.blurEnabled);
+
+        // Blur strength slider.
+        drawSlider(
+                context, x, y + 99,
+                "BLUR STRENGTH",
+                ClientConfig.blurStrength,
+                20,
+                String.valueOf(ClientConfig.blurStrength)
+        );
+
+        // Background opacity slider.
+        drawSlider(
+                context, x, y + 161,
+                "BACKGROUND OPACITY",
+                ClientConfig.backgroundOpacity,
+                100,
+                ClientConfig.backgroundOpacity + "%"
+        );
+    }
+
+    private void drawToggle(
+            DrawContext context,
+            int x,
+            int y,
+            boolean enabled
+    ) {
+
+        int color = enabled ? primary : 0xFF55515C;
+
+        context.fill(x, y, x + 30, y + 13, color);
+
+        int knobX = enabled ? x + 19 : x + 3;
+
+        context.fill(
+                knobX, y + 2,
+                knobX + 9, y + 11,
+                WHITE
+        );
+    }
+
+    private void drawSlider(
+            DrawContext context,
+            int x,
+            int y,
+            String title,
+            int value,
+            int max,
+            String valueText
+    ) {
+
+        context.fill(x, y, x + 355, y + 53, 0xCC201D28);
+
+        context.drawText(
+                textRenderer, title,
+                x + 12, y + 8, WHITE, false
+        );
+
+        context.drawText(
+                textRenderer, valueText,
+                x + 300, y + 8, primary, false
+        );
+
+        int barX = x + 13;
+        int barY = y + 34;
+        int barWidth = 326;
+
+        context.fill(
+                barX, barY,
+                barX + barWidth, barY + 5,
+                0xFF494550
+        );
+
+        int filled = max <= 0 ? 0 : barWidth * value / max;
+
+        context.fill(
+                barX, barY,
+                barX + filled, barY + 5,
+                primary
+        );
+
+        context.fill(
+                barX + filled - 3, barY - 3,
+                barX + filled + 4, barY + 8,
+                secondary
+        );
     }
 
     private void drawAboutPage(DrawContext context, int x, int y) {
@@ -257,9 +347,8 @@ public final class ClickGuiScreen extends Screen {
 
         boolean selected = ThemeManager.getTheme() == theme;
 
-        int background = selected ? 0xEE302838 : 0xCC201D28;
-
-        context.fill(x, y, x + 170, y + 70, background);
+        context.fill(x, y, x + 170, y + 70,
+                selected ? 0xEE302838 : 0xCC201D28);
 
         context.fill(x, y, x + 3, y + 70, color1);
         context.fill(x + 3, y, x + 6, y + 70, color2);
@@ -276,6 +365,33 @@ public final class ClickGuiScreen extends Screen {
         if (selected) {
             context.drawText(textRenderer, "ACTIVE",
                     x + 12, y + 51, color1, false);
+        }
+    }
+
+    private boolean isInside(
+            double mouseX,
+            double mouseY,
+            int x,
+            int y,
+            int w,
+            int h
+    ) {
+        return mouseX >= x && mouseX <= x + w
+                && mouseY >= y && mouseY <= y + h;
+    }
+
+    private void updateSlider(double mouseX, int slider) {
+
+        int barX = panelX + 145 + 13;
+        int barWidth = 326;
+
+        double progress = (mouseX - barX) / barWidth;
+        progress = Math.max(0.0, Math.min(1.0, progress));
+
+        if (slider == 0) {
+            ClientConfig.blurStrength = (int) Math.round(progress * 20);
+        } else if (slider == 1) {
+            ClientConfig.backgroundOpacity = (int) Math.round(progress * 100);
         }
     }
 
@@ -311,6 +427,7 @@ public final class ClickGuiScreen extends Screen {
             }
 
             if (selectedPage == 1) {
+
                 int x = panelX + 145;
                 int y = panelY + 72;
 
@@ -338,21 +455,62 @@ public final class ClickGuiScreen extends Screen {
                     return true;
                 }
             }
+
+            if (selectedPage == 2) {
+
+                int x = panelX + 145;
+                int y = panelY + 72;
+
+                if (isInside(mouseX, mouseY, x + 300, y + 43, 45, 45)) {
+                    ClientConfig.blurEnabled = !ClientConfig.blurEnabled;
+                    ClientConfig.save();
+                    return true;
+                }
+
+                if (isInside(mouseX, mouseY, x + 8, y + 99, 340, 53)) {
+                    activeSlider = 0;
+                    updateSlider(mouseX, activeSlider);
+                    return true;
+                }
+
+                if (isInside(mouseX, mouseY, x + 8, y + 161, 340, 53)) {
+                    activeSlider = 1;
+                    updateSlider(mouseX, activeSlider);
+                    return true;
+                }
+            }
         }
 
         return super.mouseClicked(mouseX, mouseY, button);
     }
 
-    private boolean isInside(
+    @Override
+    public boolean mouseDragged(
             double mouseX,
             double mouseY,
-            int x,
-            int y,
-            int width,
-            int height
+            int button,
+            double deltaX,
+            double deltaY
     ) {
-        return mouseX >= x && mouseX <= x + width
-                && mouseY >= y && mouseY <= y + height;
+
+        if (button == 0 && activeSlider != -1) {
+            updateSlider(mouseX, activeSlider);
+            return true;
+        }
+
+        return super.mouseDragged(mouseX, mouseY, button, deltaX, deltaY);
+    }
+
+    @Override
+    public boolean mouseReleased(double mouseX, double mouseY, int button) {
+
+        if (button == 0 && activeSlider != -1) {
+            activeSlider = -1;
+            ClientConfig.save();
+            return true;
+        }
+
+        return super.mouseReleased(mouseX, mouseY, button);
     }
 
     @Override
