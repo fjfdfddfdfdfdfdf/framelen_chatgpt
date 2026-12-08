@@ -31,7 +31,6 @@ public final class ClickGuiScreen extends Screen {
     protected void init() {
         panelX = (width - PANEL_WIDTH) / 2;
         panelY = (height - PANEL_HEIGHT) / 2;
-
         updateColors();
     }
 
@@ -70,59 +69,26 @@ public final class ClickGuiScreen extends Screen {
         context.fill(right - 1, panelY, right, bottom, 0x33FFFFFF);
 
         // Theme accent.
-        context.fill(
-                panelX + 1,
-                panelY + 1,
-                panelX + PANEL_WIDTH / 2,
-                panelY + 4,
-                primary
-        );
+        context.fill(panelX + 1, panelY + 1,
+                panelX + PANEL_WIDTH / 2, panelY + 4, primary);
 
-        context.fill(
-                panelX + PANEL_WIDTH / 2,
-                panelY + 1,
-                right - 1,
-                panelY + 4,
-                secondary
-        );
+        context.fill(panelX + PANEL_WIDTH / 2, panelY + 1,
+                right - 1, panelY + 4, secondary);
     }
 
     private void drawHeader(DrawContext context) {
 
-        context.drawText(
-                textRenderer,
-                "FrameLen",
-                panelX + 20,
-                panelY + 17,
-                WHITE,
-                true
-        );
+        context.drawText(textRenderer, "FrameLen",
+                panelX + 20, panelY + 17, WHITE, true);
 
-        context.drawText(
-                textRenderer,
-                "L I T E",
-                panelX + 21,
-                panelY + 32,
-                secondary,
-                false
-        );
+        context.drawText(textRenderer, "L I T E",
+                panelX + 21, panelY + 32, secondary, false);
 
-        context.drawText(
-                textRenderer,
-                "CLIENT INTERFACE",
-                panelX + 380,
-                panelY + 25,
-                MUTED,
-                false
-        );
+        context.drawText(textRenderer, "CLIENT INTERFACE",
+                panelX + 380, panelY + 25, MUTED, false);
 
-        context.fill(
-                panelX + 15,
-                panelY + 52,
-                panelX + PANEL_WIDTH - 15,
-                panelY + 53,
-                0x33FFFFFF
-        );
+        context.fill(panelX + 15, panelY + 52,
+                panelX + PANEL_WIDTH - 15, panelY + 53, 0x33FFFFFF);
     }
 
     private void drawNavigation(DrawContext context) {
@@ -130,27 +96,16 @@ public final class ClickGuiScreen extends Screen {
         int navX = panelX + 15;
         int navY = panelY + 65;
 
-        context.fill(
-                navX,
-                navY,
-                navX + 112,
-                panelY + PANEL_HEIGHT - 17,
-                0x991B1922
-        );
+        context.fill(navX, navY, navX + 112,
+                panelY + PANEL_HEIGHT - 17, 0x991B1922);
 
         drawNavItem(context, "VISUALS", navX + 10, navY + 15, selectedPage == 0);
         drawNavItem(context, "THEMES", navX + 10, navY + 48, selectedPage == 1);
         drawNavItem(context, "SETTINGS", navX + 10, navY + 81, selectedPage == 2);
         drawNavItem(context, "ABOUT", navX + 10, navY + 114, selectedPage == 3);
 
-        context.drawText(
-                textRenderer,
-                "FRAME LEN",
-                navX + 10,
-                panelY + PANEL_HEIGHT - 37,
-                0xFF77727F,
-                false
-        );
+        context.drawText(textRenderer, "FRAME LEN",
+                navX + 10, panelY + PANEL_HEIGHT - 37, 0xFF77727F, false);
     }
 
     private void drawNavItem(
@@ -162,31 +117,12 @@ public final class ClickGuiScreen extends Screen {
     ) {
 
         if (selected) {
-            context.fill(
-                    x - 5,
-                    y - 5,
-                    x + 96,
-                    y + 15,
-                    0x44FFFFFF
-            );
-
-            context.fill(
-                    x - 5,
-                    y - 5,
-                    x - 2,
-                    y + 15,
-                    primary
-            );
+            context.fill(x - 5, y - 5, x + 96, y + 15, 0x44FFFFFF);
+            context.fill(x - 5, y - 5, x - 2, y + 15, primary);
         }
 
-        context.drawText(
-                textRenderer,
-                name,
-                x + 5,
-                y,
-                selected ? WHITE : MUTED,
-                false
-        );
+        context.drawText(textRenderer, name,
+                x + 5, y, selected ? WHITE : MUTED, false);
     }
 
     private void drawContent(DrawContext context) {
@@ -205,80 +141,77 @@ public final class ClickGuiScreen extends Screen {
 
     private void drawVisualsPage(DrawContext context, int x, int y) {
 
-        drawPageTitle(context, "Visuals", "Visual modules and interface elements.", x, y);
+        drawPageTitle(context, "Visuals",
+                "Visual modules and interface elements.", x, y);
 
-        drawInfoCard(
-                context, x, y + 48,
-                "WATERMARK",
-                "Client name and visual branding."
-        );
+        drawInfoCard(context, x, y + 48,
+                "WATERMARK", "Client name and visual branding.");
 
-        drawInfoCard(
-                context, x, y + 108,
-                "CLICK GUI",
-                "Interface customization."
-        );
+        drawInfoCard(context, x, y + 108,
+                "CLICK GUI", "Interface customization.");
 
-        drawInfoCard(
-                context, x, y + 168,
-                "VISUAL EFFECTS",
-                "More visual features are coming soon."
-        );
+        drawInfoCard(context, x, y + 168,
+                "VISUAL EFFECTS", "More visual features are coming soon.");
     }
 
     private void drawThemesPage(DrawContext context, int x, int y) {
 
-        drawPageTitle(context, "Themes", "Choose the appearance of FrameLen.", x, y);
+        drawPageTitle(context, "Themes",
+                "Click a palette to change the client colors.", x, y);
 
-        drawThemeCard(context, x, y + 48, "ORANGE x RASPBERRY", "Default FrameLen colors.", primary, secondary);
-        drawThemeCard(context, x, y + 108, "PURPLE x BLUE", "Purple and blue palette.", 0xFF9D4EDD, 0xFF4361EE);
-        drawThemeCard(context, x, y + 168, "RED x BLACK", "Red and dark palette.", 0xFFFF3030, 0xFF750000);
+        drawThemeCard(context, x, y + 48,
+                "ORANGE x RASPBERRY",
+                "Default FrameLen theme.",
+                0xFFFF963D, 0xFFE74478,
+                ThemeManager.Theme.ORANGE_RASPBERRY);
+
+        drawThemeCard(context, x + 180, y + 48,
+                "PURPLE x BLUE",
+                "Purple and blue.",
+                0xFF9D4EDD, 0xFF4361EE,
+                ThemeManager.Theme.PURPLE_BLUE);
+
+        drawThemeCard(context, x, y + 132,
+                "RED x BLACK",
+                "Red and dark.",
+                0xFFFF3030, 0xFF750000,
+                ThemeManager.Theme.RED_BLACK);
+
+        drawThemeCard(context, x + 180, y + 132,
+                "CYAN x BLUE",
+                "Cold blue palette.",
+                0xFF00D9FF, 0xFF2878FF,
+                ThemeManager.Theme.CYAN_BLUE);
     }
 
     private void drawSettingsPage(DrawContext context, int x, int y) {
 
-        drawPageTitle(context, "Settings", "Configure your client experience.", x, y);
+        drawPageTitle(context, "Settings",
+                "Configure your client experience.", x, y);
 
-        drawInfoCard(
-                context, x, y + 48,
-                "BLUR",
-                "Background blur settings."
-        );
+        drawInfoCard(context, x, y + 48,
+                "BLUR", "Background blur settings.");
 
-        drawInfoCard(
-                context, x, y + 108,
-                "OPACITY",
-                "Interface background transparency."
-        );
+        drawInfoCard(context, x, y + 108,
+                "OPACITY", "Interface background transparency.");
 
-        drawInfoCard(
-                context, x, y + 168,
-                "ANIMATIONS",
-                "Smooth interface transitions."
-        );
+        drawInfoCard(context, x, y + 168,
+                "ANIMATIONS", "Smooth interface transitions.");
     }
 
     private void drawAboutPage(DrawContext context, int x, int y) {
 
-        drawPageTitle(context, "About", "Information about your client.", x, y);
+        drawPageTitle(context, "About",
+                "Information about your client.", x, y);
 
-        drawInfoCard(
-                context, x, y + 48,
-                "FRAME LEN LITE",
-                "Version 0.1.0"
-        );
+        drawInfoCard(context, x, y + 48,
+                "FRAME LEN LITE", "Version 0.1.0");
 
-        drawInfoCard(
-                context, x, y + 108,
-                "DEVELOPMENT",
-                "Custom Fabric client."
-        );
+        drawInfoCard(context, x, y + 108,
+                "DEVELOPMENT", "Custom Fabric client.");
 
-        drawInfoCard(
-                context, x, y + 168,
-                "STATUS",
-                "Visual foundation in development."
-        );
+        drawInfoCard(context, x, y + 168,
+                "STATUS", "Visual foundation in development.");
     }
 
     private void drawPageTitle(
@@ -301,42 +234,14 @@ public final class ClickGuiScreen extends Screen {
             String description
     ) {
 
-        int cardWidth = 355;
-        int cardHeight = 48;
+        context.fill(x, y, x + 355, y + 48, 0xCC201D28);
+        context.fill(x, y, x + 3, y + 48, secondary);
 
-        context.fill(
-                x,
-                y,
-                x + cardWidth,
-                y + cardHeight,
-                0xCC201D28
-        );
+        context.drawText(textRenderer, title,
+                x + 13, y + 9, WHITE, false);
 
-        context.fill(
-                x,
-                y,
-                x + 3,
-                y + cardHeight,
-                secondary
-        );
-
-        context.drawText(
-                textRenderer,
-                title,
-                x + 13,
-                y + 9,
-                WHITE,
-                false
-        );
-
-        context.drawText(
-                textRenderer,
-                description,
-                x + 13,
-                y + 25,
-                MUTED,
-                false
-        );
+        context.drawText(textRenderer, description,
+                x + 13, y + 25, MUTED, false);
     }
 
     private void drawThemeCard(
@@ -346,19 +251,32 @@ public final class ClickGuiScreen extends Screen {
             String title,
             String description,
             int color1,
-            int color2
+            int color2,
+            ThemeManager.Theme theme
     ) {
 
-        context.fill(x, y, x + 355, y + 48, 0xCC201D28);
+        boolean selected = ThemeManager.getTheme() == theme;
 
-        context.fill(x, y, x + 3, y + 48, color1);
-        context.fill(x + 3, y, x + 6, y + 48, color2);
+        int background = selected ? 0xEE302838 : 0xCC201D28;
 
-        context.drawText(textRenderer, title, x + 15, y + 9, WHITE, false);
-        context.drawText(textRenderer, description, x + 15, y + 25, MUTED, false);
+        context.fill(x, y, x + 170, y + 70, background);
 
-        context.fill(x + 310, y + 15, x + 326, y + 31, color1);
-        context.fill(x + 326, y + 15, x + 342, y + 31, color2);
+        context.fill(x, y, x + 3, y + 70, color1);
+        context.fill(x + 3, y, x + 6, y + 70, color2);
+
+        context.drawText(textRenderer, title,
+                x + 12, y + 13, WHITE, false);
+
+        context.drawText(textRenderer, description,
+                x + 12, y + 31, MUTED, false);
+
+        context.fill(x + 112, y + 48, x + 128, y + 60, color1);
+        context.fill(x + 128, y + 48, x + 144, y + 60, color2);
+
+        if (selected) {
+            context.drawText(textRenderer, "ACTIVE",
+                    x + 12, y + 51, color1, false);
+        }
     }
 
     @Override
@@ -391,9 +309,50 @@ public final class ClickGuiScreen extends Screen {
                     return true;
                 }
             }
+
+            if (selectedPage == 1) {
+                int x = panelX + 145;
+                int y = panelY + 72;
+
+                if (isInside(mouseX, mouseY, x, y + 48, 170, 70)) {
+                    ThemeManager.setTheme(ThemeManager.Theme.ORANGE_RASPBERRY);
+                    updateColors();
+                    return true;
+                }
+
+                if (isInside(mouseX, mouseY, x + 180, y + 48, 170, 70)) {
+                    ThemeManager.setTheme(ThemeManager.Theme.PURPLE_BLUE);
+                    updateColors();
+                    return true;
+                }
+
+                if (isInside(mouseX, mouseY, x, y + 132, 170, 70)) {
+                    ThemeManager.setTheme(ThemeManager.Theme.RED_BLACK);
+                    updateColors();
+                    return true;
+                }
+
+                if (isInside(mouseX, mouseY, x + 180, y + 132, 170, 70)) {
+                    ThemeManager.setTheme(ThemeManager.Theme.CYAN_BLUE);
+                    updateColors();
+                    return true;
+                }
+            }
         }
 
         return super.mouseClicked(mouseX, mouseY, button);
+    }
+
+    private boolean isInside(
+            double mouseX,
+            double mouseY,
+            int x,
+            int y,
+            int width,
+            int height
+    ) {
+        return mouseX >= x && mouseX <= x + width
+                && mouseY >= y && mouseY <= y + height;
     }
 
     @Override
