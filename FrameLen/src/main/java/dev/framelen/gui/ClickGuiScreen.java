@@ -1,6 +1,6 @@
+
 package dev.framelen.gui;
 
-import dev.framelen.config.ClientConfig;
 import dev.framelen.theme.ThemeManager;
 
 import net.minecraft.client.gui.DrawContext;
@@ -12,14 +12,16 @@ public final class ClickGuiScreen extends Screen {
     private static final int WHITE = 0xFFF8F4F6;
     private static final int MUTED = 0xFFAAA5B0;
 
+    private static final int PANEL_WIDTH = 520;
+    private static final int PANEL_HEIGHT = 310;
+
     private int panelX;
     private int panelY;
 
     private int primary;
     private int secondary;
 
-    private static final int PANEL_WIDTH = 520;
-    private static final int PANEL_HEIGHT = 310;
+    private int selectedPage = 0;
 
     public ClickGuiScreen() {
         super(Text.literal("FrameLen Lite"));
@@ -30,6 +32,10 @@ public final class ClickGuiScreen extends Screen {
         panelX = (width - PANEL_WIDTH) / 2;
         panelY = (height - PANEL_HEIGHT) / 2;
 
+        updateColors();
+    }
+
+    private void updateColors() {
         primary = ThemeManager.getPrimary();
         secondary = ThemeManager.getSecondary();
     }
@@ -37,9 +43,9 @@ public final class ClickGuiScreen extends Screen {
     @Override
     public void render(DrawContext context, int mouseX, int mouseY, float delta) {
 
-        // Dark overlay instead of renderBackground().
-        // This avoids triggering Minecraft's blur twice.
         context.fill(0, 0, width, height, 0x9906090F);
+
+        updateColors();
 
         drawMainPanel(context);
         drawHeader(context);
@@ -55,22 +61,15 @@ public final class ClickGuiScreen extends Screen {
         int right = panelX + PANEL_WIDTH;
         int bottom = panelY + PANEL_HEIGHT;
 
-        // Main glass-style background.
-        context.fill(
-                panelX,
-                panelY,
-                right,
-                bottom,
-                0xEE111119
-        );
+        context.fill(panelX, panelY, right, bottom, 0xEE111119);
 
-// Subtle outer border.
-context.fill(panelX, panelY, right, panelY + 1, 0x44FFFFFF);
-context.fill(panelX, bottom - 1, right, bottom, 0x33FFFFFF);
-context.fill(panelX, panelY, panelX + 1, bottom, 0x33FFFFFF);
-context.fill(right - 1, panelY, right, bottom, 0x33FFFFFF);
+        // Subtle outer border.
+        context.fill(panelX, panelY, right, panelY + 1, 0x44FFFFFF);
+        context.fill(panelX, bottom - 1, right, bottom, 0x33FFFFFF);
+        context.fill(panelX, panelY, panelX + 1, bottom, 0x33FFFFFF);
+        context.fill(right - 1, panelY, right, bottom, 0x33FFFFFF);
 
-        // Gradient-like accent line.
+        // Theme accent.
         context.fill(
                 panelX + 1,
                 panelY + 1,
@@ -131,7 +130,6 @@ context.fill(right - 1, panelY, right, bottom, 0x33FFFFFF);
         int navX = panelX + 15;
         int navY = panelY + 65;
 
-        // Navigation background.
         context.fill(
                 navX,
                 navY,
@@ -140,10 +138,10 @@ context.fill(right - 1, panelY, right, bottom, 0x33FFFFFF);
                 0x991B1922
         );
 
-        drawNavItem(context, "VISUALS", navX + 10, navY + 15, true);
-        drawNavItem(context, "THEMES", navX + 10, navY + 48, false);
-        drawNavItem(context, "SETTINGS", navX + 10, navY + 81, false);
-        drawNavItem(context, "ABOUT", navX + 10, navY + 114, false);
+        drawNavItem(context, "VISUALS", navX + 10, navY + 15, selectedPage == 0);
+        drawNavItem(context, "THEMES", navX + 10, navY + 48, selectedPage == 1);
+        drawNavItem(context, "SETTINGS", navX + 10, navY + 81, selectedPage == 2);
+        drawNavItem(context, "ABOUT", navX + 10, navY + 114, selectedPage == 3);
 
         context.drawText(
                 textRenderer,
@@ -169,7 +167,7 @@ context.fill(right - 1, panelY, right, bottom, 0x33FFFFFF);
                     y - 5,
                     x + 96,
                     y + 15,
-                    0x443FFFFFF
+                    0x44FFFFFF
             );
 
             context.fill(
@@ -196,47 +194,103 @@ context.fill(right - 1, panelY, right, bottom, 0x33FFFFFF);
         int contentX = panelX + 145;
         int contentY = panelY + 72;
 
-        context.drawText(
-                textRenderer,
-                "Welcome to FrameLen",
-                contentX,
-                contentY,
-                WHITE,
-                true
-        );
+        switch (selectedPage) {
+            case 0 -> drawVisualsPage(context, contentX, contentY);
+            case 1 -> drawThemesPage(context, contentX, contentY);
+            case 2 -> drawSettingsPage(context, contentX, contentY);
+            case 3 -> drawAboutPage(context, contentX, contentY);
+            default -> drawVisualsPage(context, contentX, contentY);
+        }
+    }
 
-        context.drawText(
-                textRenderer,
-                "Customize your visual experience.",
-                contentX,
-                contentY + 17,
-                MUTED,
-                false
+    private void drawVisualsPage(DrawContext context, int x, int y) {
+
+        drawPageTitle(context, "Visuals", "Visual modules and interface elements.", x, y);
+
+        drawInfoCard(
+                context, x, y + 48,
+                "WATERMARK",
+                "Client name and visual branding."
         );
 
         drawInfoCard(
-                context,
-                contentX,
-                contentY + 48,
-                "VISUAL MODULES",
-                "Your visual modules will appear here."
+                context, x, y + 108,
+                "CLICK GUI",
+                "Interface customization."
         );
 
         drawInfoCard(
-                context,
-                contentX,
-                contentY + 108,
-                "CLIENT THEME",
-                "Orange x Raspberry"
+                context, x, y + 168,
+                "VISUAL EFFECTS",
+                "More visual features are coming soon."
+        );
+    }
+
+    private void drawThemesPage(DrawContext context, int x, int y) {
+
+        drawPageTitle(context, "Themes", "Choose the appearance of FrameLen.", x, y);
+
+        drawThemeCard(context, x, y + 48, "ORANGE x RASPBERRY", "Default FrameLen colors.", primary, secondary);
+        drawThemeCard(context, x, y + 108, "PURPLE x BLUE", "Purple and blue palette.", 0xFF9D4EDD, 0xFF4361EE);
+        drawThemeCard(context, x, y + 168, "RED x BLACK", "Red and dark palette.", 0xFFFF3030, 0xFF750000);
+    }
+
+    private void drawSettingsPage(DrawContext context, int x, int y) {
+
+        drawPageTitle(context, "Settings", "Configure your client experience.", x, y);
+
+        drawInfoCard(
+                context, x, y + 48,
+                "BLUR",
+                "Background blur settings."
         );
 
         drawInfoCard(
-                context,
-                contentX,
-                contentY + 168,
-                "INTERFACE",
-                "FrameLen Lite  |  Version 0.1.0"
+                context, x, y + 108,
+                "OPACITY",
+                "Interface background transparency."
         );
+
+        drawInfoCard(
+                context, x, y + 168,
+                "ANIMATIONS",
+                "Smooth interface transitions."
+        );
+    }
+
+    private void drawAboutPage(DrawContext context, int x, int y) {
+
+        drawPageTitle(context, "About", "Information about your client.", x, y);
+
+        drawInfoCard(
+                context, x, y + 48,
+                "FRAME LEN LITE",
+                "Version 0.1.0"
+        );
+
+        drawInfoCard(
+                context, x, y + 108,
+                "DEVELOPMENT",
+                "Custom Fabric client."
+        );
+
+        drawInfoCard(
+                context, x, y + 168,
+                "STATUS",
+                "Visual foundation in development."
+        );
+    }
+
+    private void drawPageTitle(
+            DrawContext context,
+            String title,
+            String subtitle,
+            int x,
+            int y
+    ) {
+
+        context.drawText(textRenderer, title, x, y, WHITE, true);
+        context.drawText(textRenderer, subtitle, x, y + 17, MUTED, false);
     }
 
     private void drawInfoCard(
@@ -285,25 +339,61 @@ context.fill(right - 1, panelY, right, bottom, 0x33FFFFFF);
         );
     }
 
-    private void drawFooter(DrawContext context) {
+    private void drawThemeCard(
+            DrawContext context,
+            int x,
+            int y,
+            String title,
+            String description,
+            int color1,
+            int color2
+    ) {
 
-        context.drawText(
-                textRenderer,
-                "RIGHT SHIFT  -  CLOSE",
-                panelX + 18,
-                panelY + PANEL_HEIGHT - 25,
-                MUTED,
-                false
-        );
+        context.fill(x, y, x + 355, y + 48, 0xCC201D28);
 
-        context.drawText(
-                textRenderer,
-                "FRAME LEN LITE",
-                panelX + PANEL_WIDTH - 112,
-                panelY + PANEL_HEIGHT - 25,
-                secondary,
-                false
-        );
+        context.fill(x, y, x + 3, y + 48, color1);
+        context.fill(x + 3, y, x + 6, y + 48, color2);
+
+        context.drawText(textRenderer, title, x + 15, y + 9, WHITE, false);
+        context.drawText(textRenderer, description, x + 15, y + 25, MUTED, false);
+
+        context.fill(x + 310, y + 15, x + 326, y + 31, color1);
+        context.fill(x + 326, y + 15, x + 342, y + 31, color2);
+    }
+
+    @Override
+    public boolean mouseClicked(double mouseX, double mouseY, int button) {
+
+        if (button == 0) {
+
+            int navX = panelX + 15;
+            int navY = panelY + 65;
+
+            if (mouseX >= navX && mouseX <= navX + 112) {
+
+                if (mouseY >= navY + 10 && mouseY <= navY + 35) {
+                    selectedPage = 0;
+                    return true;
+                }
+
+                if (mouseY >= navY + 43 && mouseY <= navY + 68) {
+                    selectedPage = 1;
+                    return true;
+                }
+
+                if (mouseY >= navY + 76 && mouseY <= navY + 101) {
+                    selectedPage = 2;
+                    return true;
+                }
+
+                if (mouseY >= navY + 109 && mouseY <= navY + 134) {
+                    selectedPage = 3;
+                    return true;
+                }
+            }
+        }
+
+        return super.mouseClicked(mouseX, mouseY, button);
     }
 
     @Override
