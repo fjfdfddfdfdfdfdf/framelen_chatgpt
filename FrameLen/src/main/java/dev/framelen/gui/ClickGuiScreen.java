@@ -1,4 +1,3 @@
-
 package dev.framelen.gui;
 
 import dev.framelen.config.ClientConfig;
@@ -45,17 +44,12 @@ public final class ClickGuiScreen extends Screen {
 
     @Override
     public void render(DrawContext context, int mouseX, int mouseY, float delta) {
-
-        if (ClientConfig.blurEnabled && client != null && client.world != null) {
-            applyBlur(context);
-        }
-
         context.fill(0, 0, width, height, 0x9906090F);
 
         context.fill(
                 panelX, panelY,
                 panelX + PANEL_WIDTH, panelY + PANEL_HEIGHT,
-                PANEL
+                getPanelColor()
         );
 
         context.fillGradient(
@@ -82,6 +76,12 @@ public final class ClickGuiScreen extends Screen {
                 MUTED, false);
 
         super.render(context, mouseX, mouseY, delta);
+    }
+
+    private int getPanelColor() {
+        int opacity = Math.max(0, Math.min(100, ClientConfig.backgroundOpacity));
+        int alpha = Math.round(opacity * 255.0f / 100.0f);
+        return (alpha << 24) | (PANEL & 0x00FFFFFF);
     }
 
     private void drawHeader(DrawContext context) {
