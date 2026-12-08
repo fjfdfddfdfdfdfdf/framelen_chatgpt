@@ -64,11 +64,11 @@ public final class ClickGuiScreen extends Screen {
                 0xEE111119
         );
 
-        // Subtle outer border.
-        context.fill(panelX, panelY, right, panelY + 1, 0x44FFFFFF);
-        context.fill(panelX, bottom - 1, right, bottom, 0x332FFFFFF);
-        context.fill(panelX, panelY, panelX + 1, bottom, 0x33FFFFFF);
-        context.fill(right - 1, panelY, right, bottom, 0x33FFFFFF);
+// Subtle outer border.
+context.fill(panelX, panelY, right, panelY + 1, 0x44FFFFFF);
+context.fill(panelX, bottom - 1, right, bottom, 0x33FFFFFF);
+context.fill(panelX, panelY, panelX + 1, bottom, 0x33FFFFFF);
+context.fill(right - 1, panelY, right, bottom, 0x33FFFFFF);
 
         // Gradient-like accent line.
         context.fill(
