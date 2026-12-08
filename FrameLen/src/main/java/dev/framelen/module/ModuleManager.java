@@ -1,19 +1,38 @@
 package dev.framelen.module;
 
-import java.util.Collections;
-import java.util.List;
 import net.minecraft.client.MinecraftClient;
 
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.List;
+
 public final class ModuleManager {
+
+    private final List<Module> modules = new ArrayList<>();
+
     public void registerDefaults() {
-        // FrameLen is currently a visual-only build: modules will be added later.
+        // Игровые модули пока не добавлены.
     }
 
-    public void tick(MinecraftClient client) {
-        // Reserved for future modules.
+    public void register(Module module) {
+        if (module != null && !modules.contains(module)) {
+            modules.add(module);
+        }
     }
 
     public List<Module> all() {
-        return Collections.emptyList();
+        return Collections.unmodifiableList(modules);
+    }
+
+    public List<Module> byCategory(Module.Category category) {
+        return modules.stream()
+            .filter(module -> module.category() == category)
+            .toList();
+    }
+
+    public void tick(MinecraftClient client) {
+        for (Module module : modules) {
+            module.tick(client);
+        }
     }
 }
